@@ -38,10 +38,6 @@ in
       dates = [ "weekly" ];
     };
 
-    services.journald.extraConfig = ''
-      SystemMaxUse=500M
-    '';
-
     time.timeZone = "America/Chicago";
 
     i18n.defaultLocale = "en_US.UTF-8";
