@@ -19,10 +19,6 @@
       };
     };
     initrd = {
-      systemd = {
-        enable = true;
-        emergencyAccess = true;
-      };
       luks.devices."cryptroot" = {
         keyFile = lib.mkForce null;
         crypttabExtraOpts = [ "tpm2-device=auto" ];
