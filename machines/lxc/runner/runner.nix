@@ -12,7 +12,12 @@
       format = "binary";
     };
 
-    systemd.services.gitea-runner-nix.serviceConfig.DynamicUser = lib.mkForce false;
+    # The new module runs as a DynamicUser with no fixed User; I'm keeping the old static user
+    systemd.services.forgejo-runner-nix.serviceConfig = {
+      DynamicUser = lib.mkForce false;
+      User = "gitea-runner";
+      Group = "gitea-runner";
+    };
 
     users.users.gitea-runner = {
       isSystemUser = true;
@@ -24,10 +29,14 @@
       package = pkgs.forgejo-runner;
       instances.nix = {
         enable = true;
-        name = "runner";
-        url = "https://git.zorse-ruffe.ts.net";
-        tokenFile = config.sops.secrets."runner.token".path;
-        labels = [ "nix:host" ];
+        settings = {
+          server.connections.default = {
+            url = "https://git.zorse-ruffe.ts.net";
+            uuid = "8ddbd3b9-f9f7-4405-bd65-0516dda4e006";
+          };
+          runner.labels = [ "nix:host" ];
+        };
+        secrets.server.connections.default.token_url = config.sops.secrets."runner.token".path;
         hostPackages = with pkgs; [
           bash
           coreutils
