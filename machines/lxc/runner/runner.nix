@@ -20,7 +20,7 @@
     };
     users.groups.gitea-runner = { };
 
-    services.gitea-actions-runner = {
+    services.forgejo-runner = {
       package = pkgs.forgejo-runner;
       instances.nix = {
         enable = true;
