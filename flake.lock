@@ -10,11 +10,11 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1796362122,
-        "narHash": "sha256-3KNiZj7tw66AL4JyNyTlRUsCkuc1AshoNVGIW2G/epE=",
+        "lastModified": 1796363092,
+        "narHash": "sha256-rNZQjxv/LV7xfyp3A6V0+CVLeqUfdsrMDkF0zCdR9gA=",
         "ref": "refs/heads/main",
-        "rev": "59b616fb99875f9d4a359bbb86c39b7c3e32c638",
-        "revCount": 14,
+        "rev": "2f13f0df90255b932446b0b275ce086ad8d69d4f",
+        "revCount": 15,
         "type": "git",
         "url": "https://git.zorse-ruffe.ts.net/sensei/aliased"
       },
