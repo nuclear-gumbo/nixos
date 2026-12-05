@@ -54,7 +54,7 @@
       };
 
       containers.immich-redis = {
-        image = "docker.io/valkey/valkey:8@sha256:5032c4dd7abe08d6fd9382054608183e2bf1f7e3895ef619b8784698454325f7";
+        image = "docker.io/valkey/valkey:8@sha256:834e588e42f3fbed0a43899ce655e5426b5315752170c8f9d80056ec6b3f0c5f";
         autoStart = true;
         network = "immich.network";
         networkAlias = [ "redis" ];
