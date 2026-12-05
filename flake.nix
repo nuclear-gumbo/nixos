@@ -49,10 +49,6 @@
     wiki.url = "git+https://git.zorse-ruffe.ts.net/sensei/wiki";
     wiki.inputs.nixpkgs.follows = "nixpkgs-stable";
 
-    aliased.url = "git+https://git.zorse-ruffe.ts.net/sensei/aliased";
-    aliased.inputs.nixpkgs.follows = "nixpkgs-stable";
-  };
-
   outputs =
     {
       self,
@@ -204,10 +200,6 @@
 
         pangolin = mkServer {
           deviceModule = ./machines/server/pangolin/default.nix;
-        };
-
-        aliased = mkServer {
-          deviceModule = ./machines/server/aliased/default.nix;
         };
 
         wazuh = mkServer {
