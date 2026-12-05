@@ -48,6 +48,7 @@
 
     wiki.url = "git+https://git.zorse-ruffe.ts.net/sensei/wiki";
     wiki.inputs.nixpkgs.follows = "nixpkgs-stable";
+  };
 
   outputs =
     {
