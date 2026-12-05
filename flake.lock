@@ -1,28 +1,5 @@
 {
   "nodes": {
-    "aliased": {
-      "inputs": {
-        "disko": "disko",
-        "home-manager": "home-manager",
-        "nixpkgs": [
-          "nixpkgs-stable"
-        ],
-        "sops-nix": "sops-nix"
-      },
-      "locked": {
-        "lastModified": 1796363092,
-        "narHash": "sha256-rNZQjxv/LV7xfyp3A6V0+CVLeqUfdsrMDkF0zCdR9gA=",
-        "ref": "refs/heads/main",
-        "rev": "2f13f0df90255b932446b0b275ce086ad8d69d4f",
-        "revCount": 15,
-        "type": "git",
-        "url": "https://git.zorse-ruffe.ts.net/sensei/aliased"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://git.zorse-ruffe.ts.net/sensei/aliased"
-      }
-    },
     "comin": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -61,27 +38,6 @@
       }
     },
     "disko": {
-      "inputs": {
-        "nixpkgs": [
-          "aliased",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796026689,
-        "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
-        "owner": "nix-community",
-        "repo": "disko",
-        "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "disko",
-        "type": "github"
-      }
-    },
-    "disko_2": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-stable"
@@ -167,28 +123,6 @@
         "owner": "in-a-dil-emma",
         "ref": "latest",
         "repo": "declarative-flatpak",
-        "type": "github"
-      }
-    },
-    "home-manager": {
-      "inputs": {
-        "nixpkgs": [
-          "aliased",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796067365,
-        "narHash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "475da2fb56cd614867ca5609822d0423463df245",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "ref": "release-26.11",
-        "repo": "home-manager",
         "type": "github"
       }
     },
@@ -350,9 +284,8 @@
     },
     "root": {
       "inputs": {
-        "aliased": "aliased",
         "comin": "comin",
-        "disko": "disko_2",
+        "disko": "disko",
         "flatpaks": "flatpaks",
         "home-managerS": "home-managerS",
         "home-managerU": "home-managerU",
@@ -361,7 +294,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
         "second-brain": "second-brain",
-        "sops-nix": "sops-nix_2",
+        "sops-nix": "sops-nix",
         "wiki": "wiki"
       }
     },
@@ -407,27 +340,6 @@
       }
     },
     "sops-nix": {
-      "inputs": {
-        "nixpkgs": [
-          "aliased",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796303628,
-        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
-        "owner": "Mic92",
-        "repo": "sops-nix",
-        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Mic92",
-        "repo": "sops-nix",
-        "type": "github"
-      }
-    },
-    "sops-nix_2": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs-stable"
