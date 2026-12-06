@@ -27,10 +27,6 @@
               name: "media"
               config:
                 defaultEnabled: true
-            - path: "/srv/p2p"
-              name: "p2p"
-              config:
-                defaultEnabled: true
             - path: "/srv/scratch_2"
               name: "scratch_2"
               config:
@@ -67,8 +63,6 @@
           volumes = [
             "/var/lib/filebrowser/data:/home/filebrowser/data"
             "/srv/media:/srv/media"
-            "/srv/p2p:/srv/p2p"
-            "/srv/scratch:/srv/scratch"
             "/srv/scratch_2:/srv/scratch_2"
             "${settings}:/etc/filebrowser/config.yaml:ro"
           ];
