@@ -8,7 +8,7 @@
         enable = true;
 
         containers.newt = {
-          image = "docker.io/fosrl/newt:1.21@sha256:f73152e6397df90f399878ed980405e4c4d22cb69d241cb5fb14f8a3b129c84f";
+          image = "docker.io/fosrl/newt:1.22@sha256:047ca00209592ea711a430c7858d8ef2164f3ccbb2edc8472e4a93abb0f188ca";
           autoStart = true;
           environmentFile = [ "/run/secrets/newt.env" ];
           devices = [ "/dev/net/tun" ];
