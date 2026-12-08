@@ -58,7 +58,7 @@
         enable = true;
 
         containers.privatebin = {
-          image = "docker.io/privatebin/nginx-fpm-alpine:2.1.1@sha256:2e2674fa2f8b18a263fe5577841a6959c5954cd09b9a5476d80a422c277f5a1a";
+          image = "docker.io/privatebin/nginx-fpm-alpine:2.1.1@sha256:432163f3560adcb2179a2d73a4f94c9665fa17d8e2f73ea98e895bd5a459c83d";
           autoStart = true;
           userNS = "keep-id:uid=65534,gid=82";
           ports = [ "127.0.0.1:8083:8080" ];
