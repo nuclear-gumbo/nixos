@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     home-managerU = {
       url = "github:nix-community/home-manager";
@@ -11,7 +11,7 @@
     };
 
     home-managerS = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
@@ -48,9 +48,6 @@
 
     wiki.url = "git+https://git.zorse-ruffe.ts.net/sensei/wiki";
     wiki.inputs.nixpkgs.follows = "nixpkgs-stable";
-
-    aliased.url = "git+https://git.zorse-ruffe.ts.net/sensei/aliased";
-    aliased.inputs.nixpkgs.follows = "nixpkgs-stable";
   };
 
   outputs =
@@ -204,10 +201,6 @@
 
         pangolin = mkServer {
           deviceModule = ./machines/server/pangolin/default.nix;
-        };
-
-        aliased = mkServer {
-          deviceModule = ./machines/server/aliased/default.nix;
         };
 
         wazuh = mkServer {

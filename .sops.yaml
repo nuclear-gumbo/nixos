@@ -10,7 +10,6 @@ keys:
   - &jellyfin age14z74sl0u6el5krjlp335zeg8uaeerlnt9yhxlu6zrjt723m24peqh4r9jc
   - &runner age1aw5yu9dwdv97d0kpwlt949wq0u7t5q3mk3alrvg02rp60w5whu2sz80pgx
   - &mongoose age18sldhysg5dyzm6fr6c00ef5nsyh5np5rm5tf88lupd5z66zeeppqy8yutj
-  - &aliased age1r8cgqhrlu8xkywddf3663yuuuml5rdfsgrhsa7hgkzsfk5ejvyjqxsykdd
   - &wazuh age1rfpjxx3g876g8k0kvlntgnc5lttk52whvfga8sfxh6zcf7p8w9nqyxvtk0
   - &filebrowser age100lvh3gnafupwdwtdnwn2fllfe8lfxxtye8hhd9dcfl0kdnw2fhsqsdssg
 
@@ -41,9 +40,6 @@ creation_rules:
   - path_regex: secrets/mongoose\.
     key_groups:
       - age: [*yubi-master1, *yubi-master2, *yubi-master3, *mongoose]
-  - path_regex: secrets/aliased\.
-    key_groups:
-      - age: [*yubi-master1, *yubi-master2, *yubi-master3, *aliased]
   - path_regex: secrets/wazuh\.
     key_groups:
       - age: [*yubi-master1, *yubi-master2, *yubi-master3, *wazuh]
@@ -53,7 +49,22 @@ creation_rules:
 
   - path_regex: secrets/ntfy\.
     key_groups:
-      - age: [*yubi-master1, *yubi-master2, *yubi-master3, *console, *srv-n1, *srv-n2, *srv-n3, *pangolin, *jellyfin, *runner, *mongoose, *aliased, *wazuh, *filebrowser]
+      - age:
+          [
+            *yubi-master1,
+            *yubi-master2,
+            *yubi-master3,
+            *console,
+            *srv-n1,
+            *srv-n2,
+            *srv-n3,
+            *pangolin,
+            *jellyfin,
+            *runner,
+            *mongoose,
+            *wazuh,
+            *filebrowser,
+          ]
 
   - path_regex: secrets/.*
     key_groups:
