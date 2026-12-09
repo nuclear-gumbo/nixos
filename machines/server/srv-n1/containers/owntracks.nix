@@ -32,7 +32,7 @@
         networks.owntracks = { };
 
         containers.recorder = {
-          image = "docker.io/owntracks/recorder:1.0.7@sha256:8d48df647eb280bb94668658b7fc7ad3b47b9a7307e252aaf63d4c3681c6deaf";
+          image = "docker.io/owntracks/recorder:1.0.7@sha256:07432032d0371dccd93601d8e30a2a304bc3b493ed13a014f4e57a57821fd1c5";
           autoStart = true;
           network = "owntracks.network";
           networkAlias = [ "recorder" ];
