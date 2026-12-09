@@ -114,7 +114,7 @@
         };
 
         containers.crowdsec-export = {
-          image = "docker.io/library/python:3.15-alpine@sha256:054632d15e82d6f4a4e032f48dae000b34c13c813c2b21aae99ec9238301b709";
+          image = "docker.io/library/python:3.15-alpine@sha256:bbd1ee7fbacaa4773bb3043ab007801c98685f4b0098083e75e85b5a155e49cb";
           autoStart = true;
           network = "crowdsec.network";
           ports = [ "6061:6061" ];
