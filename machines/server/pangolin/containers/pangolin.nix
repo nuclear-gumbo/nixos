@@ -143,7 +143,7 @@
         settings.containers.containers.base_hosts_file = "none";
 
         containers.gerbil = {
-          image = "docker.io/fosrl/gerbil@sha256:88fd0f027f45ba1f361e0b23e1a63958bf3e2c82ef8b4e5f6139c9461b3db82a";
+          image = "docker.io/fosrl/gerbil@sha256:9762e0d8509892952870393201297a2c493f1f6ed04e6e65183c7230a37fb9a2";
           autoStart = true;
           exec = "--reachableAt=http://gerbil:3004 --generateAndSaveKeyTo=/var/config/key --remoteConfig=http://pangolin:3001/api/v1/";
           ports = [
