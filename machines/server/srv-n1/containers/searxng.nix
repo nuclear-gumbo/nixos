@@ -8,7 +8,7 @@
       networks.searxng = { };
 
       containers.searxng = {
-        image = "docker.io/searxng/searxng:latest@sha256:67af0a37a3c4e391971a4926940070a1716b28100922ca4275e759d650391c9e";
+        image = "docker.io/searxng/searxng:latest@sha256:90a1434f9681b174675c183054238a37c55da9dac86bd4b0cec14045093eac4b";
         autoStart = true;
         network = "searxng.network";
         ports = [ "127.0.0.1:8082:8080" ];
