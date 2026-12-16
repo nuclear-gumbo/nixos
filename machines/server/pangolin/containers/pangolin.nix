@@ -195,7 +195,7 @@
         };
 
         containers.traefik = {
-          image = "docker.io/library/traefik:v3.8@sha256:86457ad26c771ac4735b04cf205f0f05b0ec4fb16fb1018f6f2f031d20410e9a";
+          image = "docker.io/library/traefik:v3.8@sha256:941d9c397e4e3a22376d0c7d188c441375f42ff6314330a67ab9ea5a21c32968";
           autoStart = true;
           network = "container:gerbil";
           exec = "--configFile=/etc/traefik/traefik_config.yml";
