@@ -302,7 +302,7 @@
         };
 
         containers.middleware-manager = {
-          image = "docker.io/hhftechnology/middleware-manager@sha256:d739d47886631a04bd7e3c83d2c02799010d0a944c2f6256bfcd9b89f0b25487";
+          image = "docker.io/hhftechnology/middleware-manager@sha256:de99536ccbbb8614a5528e9cf593ad0a96b49bea9da48db8903d4c98ccd3fb07";
           autoStart = false;
           network = "container:gerbil";
           volumes = [
