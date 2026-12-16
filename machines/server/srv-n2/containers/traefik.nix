@@ -163,7 +163,7 @@
         enable = true;
 
         containers.traefik = {
-          image = "docker.io/library/traefik:v3.8@sha256:2726607832a1f9475c4b011547ccc27bba3d29bca70841696e46fd3f3cdaf267";
+          image = "docker.io/library/traefik:v3.8@sha256:86457ad26c771ac4735b04cf205f0f05b0ec4fb16fb1018f6f2f031d20410e9a";
           autoStart = true;
           ports = [
             "8081:80"
