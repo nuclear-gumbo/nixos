@@ -8,7 +8,7 @@
       networks.obsidian = { };
 
       containers.couchdb = {
-        image = "docker.io/library/couchdb:3.5@sha256:0ba6b4b8dd823232185fa2c7de04634b925be62f97c9b7cbece7dd9119470e17";
+        image = "docker.io/library/couchdb:3.5@sha256:7a230ebf27b5889f263108ea3d3bb37ae3337302c4a40520ded6571690425214";
         autoStart = true;
         network = "obsidian.network";
         networkAlias = [ "couchdb" ];
