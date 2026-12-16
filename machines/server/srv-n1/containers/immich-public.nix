@@ -8,7 +8,7 @@
       networks.immich-public = { };
 
       containers.immich-public-server = {
-        image = "ghcr.io/immich-app/immich-server:v3.4.2@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd";
+        image = "ghcr.io/immich-app/immich-server:v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440";
         autoStart = true;
         network = "immich-public.network";
         ports = [ "127.0.0.1:2284:2283" ];
