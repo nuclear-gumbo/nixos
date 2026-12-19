@@ -175,7 +175,7 @@
         };
 
         containers.pangolin = {
-          image = "docker.io/fosrl/pangolin:1.28@sha256:4c584321065bf8b3be177a30592f91e28e088c50ea5b2e3649438c463a13edc3";
+          image = "docker.io/fosrl/pangolin:1.29@sha256:d0be3489c238a5c346581a2d63b8576f94747d3ffea6f50622b8243c41d0fd03";
           autoStart = true;
           network = "container:gerbil";
           volumes = [ "/var/lib/pangolin/config:/app/config" ];
