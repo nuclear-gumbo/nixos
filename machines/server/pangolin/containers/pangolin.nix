@@ -143,7 +143,7 @@
         settings.containers.containers.base_hosts_file = "none";
 
         containers.gerbil = {
-          image = "docker.io/fosrl/gerbil@sha256:88fd0f027f45ba1f361e0b23e1a63958bf3e2c82ef8b4e5f6139c9461b3db82a";
+          image = "docker.io/fosrl/gerbil@sha256:9762e0d8509892952870393201297a2c493f1f6ed04e6e65183c7230a37fb9a2";
           autoStart = true;
           exec = "--reachableAt=http://gerbil:3004 --generateAndSaveKeyTo=/var/config/key --remoteConfig=http://pangolin:3001/api/v1/";
           ports = [
@@ -175,7 +175,7 @@
         };
 
         containers.pangolin = {
-          image = "docker.io/fosrl/pangolin:1.27@sha256:4ed4ac98054a33646848e419f8196fdedd80dacc7c6cb37fdee22c20ab6a29f3";
+          image = "docker.io/fosrl/pangolin:1.29@sha256:d0be3489c238a5c346581a2d63b8576f94747d3ffea6f50622b8243c41d0fd03";
           autoStart = true;
           network = "container:gerbil";
           volumes = [ "/var/lib/pangolin/config:/app/config" ];
@@ -195,7 +195,7 @@
         };
 
         containers.traefik = {
-          image = "docker.io/library/traefik:v3.8@sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17";
+          image = "docker.io/library/traefik:v3.8@sha256:1701c98c915dcfb1e7b38d2aac9b0ac9e0383c7f6fbc5a41bea5a8b5bef183ec";
           autoStart = true;
           network = "container:gerbil";
           exec = "--configFile=/etc/traefik/traefik_config.yml";
@@ -228,7 +228,7 @@
         };
 
         containers.crowdsec = {
-          image = "docker.io/crowdsecurity/crowdsec:v1.8.2@sha256:65b74942f7e7ed5c60fde4ac15fc4ba715904c398c8b16dd451f4907d90347d4";
+          image = "docker.io/crowdsecurity/crowdsec:v1.8.3@sha256:37c8e8120838a18e1e27e1cd175764018143121972f3934ae801129fcc3c3c42";
           autoStart = true;
           network = "container:gerbil";
           volumes = [
@@ -267,7 +267,7 @@
         };
 
         containers.crowdsec-export = {
-          image = "docker.io/library/python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd";
+          image = "docker.io/library/python:3.15-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b";
           autoStart = true;
           network = "container:gerbil";
           exec = "python3 /app/lapi-export.py";
@@ -302,7 +302,7 @@
         };
 
         containers.middleware-manager = {
-          image = "docker.io/hhftechnology/middleware-manager@sha256:d739d47886631a04bd7e3c83d2c02799010d0a944c2f6256bfcd9b89f0b25487";
+          image = "docker.io/hhftechnology/middleware-manager@sha256:0eaaa1753e7eb21c5c0b4c7cf659042b12a1eec4900172bb57da844e9943b7e6";
           autoStart = false;
           network = "container:gerbil";
           volumes = [

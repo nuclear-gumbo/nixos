@@ -2,7 +2,7 @@
   home-manager.users.anubis =
     { pkgs, ... }:
     let
-      image = "ghcr.io/techarohq/anubis:v1.28.2@sha256:5fcbce70ee6168be5b226d19bec90111d0acd0daf13028fa06b044cf3ebbbd5f";
+      image = "ghcr.io/techarohq/anubis:v1.29.0@sha256:cb7de96564da9b3f9de363af9f931ac7cb4cbc02243befc58387e31745b96e27";
 
       # the searx.space checker runs a plain firefox UA, so it only passes by address
       libresearchPolicy = pkgs.writeTextDir "botPolicies.yaml" ''

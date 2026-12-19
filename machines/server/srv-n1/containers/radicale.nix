@@ -25,7 +25,7 @@
       services.podman = {
         enable = true;
         containers.radicale = {
-          image = "ghcr.io/nuclear-gumbo/radicale:3.9.2@sha256:9f0de8b30dc921dc3cf9a0adb761711026985b11962ac3910a98f9689393a873";
+          image = "ghcr.io/nuclear-gumbo/radicale:3.9.3@sha256:78bf0be63bdab804963e79a73971a055801a3105efb1c59f40504b83920f36b0";
           autoStart = true;
           ports = [ "127.0.0.1:5232:5232" ];
           volumes = [

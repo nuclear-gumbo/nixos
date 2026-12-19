@@ -8,7 +8,7 @@
       networks.obsidian = { };
 
       containers.couchdb = {
-        image = "docker.io/library/couchdb:3.5@sha256:0ba6b4b8dd823232185fa2c7de04634b925be62f97c9b7cbece7dd9119470e17";
+        image = "docker.io/library/couchdb:3.5@sha256:7a230ebf27b5889f263108ea3d3bb37ae3337302c4a40520ded6571690425214";
         autoStart = true;
         network = "obsidian.network";
         networkAlias = [ "couchdb" ];
@@ -30,7 +30,7 @@
       };
 
       containers.cloudflared = {
-        image = "docker.io/cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6";
+        image = "docker.io/cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4";
         autoStart = true;
         network = "obsidian.network";
         exec = "tunnel --no-autoupdate run";

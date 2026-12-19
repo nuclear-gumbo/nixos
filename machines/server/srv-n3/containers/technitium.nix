@@ -22,7 +22,7 @@
         enable = true;
 
         containers.technitium-ts = {
-          image = "docker.io/tailscale/tailscale:v1.104.7@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4";
+          image = "docker.io/tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45";
           autoStart = true;
           devices = [ "/dev/net/tun" ];
           volumes = [

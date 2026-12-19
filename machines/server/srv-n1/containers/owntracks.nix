@@ -32,7 +32,7 @@
         networks.owntracks = { };
 
         containers.recorder = {
-          image = "docker.io/owntracks/recorder:1.0.7@sha256:8d48df647eb280bb94668658b7fc7ad3b47b9a7307e252aaf63d4c3681c6deaf";
+          image = "docker.io/owntracks/recorder:1.0.7@sha256:07432032d0371dccd93601d8e30a2a304bc3b493ed13a014f4e57a57821fd1c5";
           autoStart = true;
           network = "owntracks.network";
           networkAlias = [ "recorder" ];
@@ -52,7 +52,7 @@
         };
 
         containers.caddy = {
-          image = "docker.io/library/caddy:2.11@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b";
+          image = "docker.io/library/caddy:2.11@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7";
           autoStart = true;
           network = "owntracks.network";
           networkAlias = [ "caddy" ];
