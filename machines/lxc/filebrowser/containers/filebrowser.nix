@@ -56,7 +56,7 @@
       services.podman = {
         enable = true;
         containers.filebrowser = {
-          image = "ghcr.io/gtsteffaniak/filebrowser:2.1.0-stable@sha256:17de8d0ac6a6bcfd5ef9aca43d6c0aa2fd031a07d6ee9b8a3b7c6c646efe35bf";
+          image = "ghcr.io/gtsteffaniak/filebrowser:2.1.1-stable@sha256:a4b5a66f29307f288f38e418a0bf0ed0bd28b47f0993131339d84de07550022b";
           autoStart = true;
           ports = [ "127.0.0.1:8080:8080" ];
           userNS = "keep-id:uid=1000,gid=1000";
