@@ -5,7 +5,7 @@
     services.podman = {
       enable = true;
       containers.navidrome = {
-        image = "docker.io/deluan/navidrome:0.65.0@sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4";
+        image = "docker.io/deluan/navidrome:0.66.0@sha256:3df0fca81d2b81d3ccff31ab654dff091f87925aaf88ff1724fc4a6baed2e04f";
         autoStart = true;
         ports = [ "127.0.0.1:4533:4533" ];
         volumes = [
