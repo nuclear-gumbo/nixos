@@ -14,6 +14,9 @@ in
   options.server.cd.enable = lib.mkEnableOption "comin GitOps continuous deployment";
 
   config = lib.mkIf cfg.enable {
+    # comin module no longer adds its own overlay
+    nixpkgs.overlays = [ inputs.comin.overlays.default ];
+
     services.comin = {
       enable = true;
       exporter.listen_address = "127.0.0.1";
