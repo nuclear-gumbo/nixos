@@ -3,7 +3,7 @@
     services.podman = {
       enable = true;
       containers.newt = {
-        image = "docker.io/fosrl/newt:1.22@sha256:811c1b8c383f344b60e9a264bcc4b087496de9b4a56637e7fc78e3b43c587f34";
+        image = "docker.io/fosrl/newt:1.23@sha256:15e689ad40b9cfea2794430303805b6019ffe946e8be836945b5adb5082dbc56";
         autoStart = true;
         environmentFile = [ "/run/secrets/newt.env" ];
         devices = [ "/dev/net/tun" ];
