@@ -5,7 +5,7 @@
     services.podman = {
       enable = true;
       containers.lubelogger = {
-        image = "ghcr.io/hargata/lubelogger:v1.7.5@sha256:cdfd841eea84b652cca5401dc7edfca9f400970ab472025246f92323b2ce36e1";
+        image = "ghcr.io/hargata/lubelogger:v1.7.6@sha256:3cae94c009e150f2d9a60d1c9b9a7ef6eaf6bac50c73a8fd598d55d6b9210c78";
         autoStart = true;
         ports = [ "127.0.0.1:8081:8080" ];
         volumes = [
