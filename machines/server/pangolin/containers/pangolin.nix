@@ -242,7 +242,6 @@
             PARSERS = "crowdsecurity/whitelists";
             ENROLL_INSTANCE_NAME = "pangolin-crowdsec";
             ENROLL_TAGS = "docker";
-            # already enrolled, and a refused re-enroll stops the container from starting
             ENROLL_KEY = "";
           };
           environmentFile = [ "/run/secrets/pangolin.crowdsec.env" ];
@@ -345,6 +344,52 @@
         Unit.Description = "Nightly crowdsec container restart at 4am Eastern";
         Timer = {
           OnCalendar = "*-*-* 04:00:00 America/New_York";
+          Persistent = true;
+        };
+        Install.WantedBy = [ "timers.target" ];
+      };
+
+      systemd.user.services.traefik-logrotate = {
+        Unit.Description = "Rotate traefik access log";
+        Service = {
+          Type = "oneshot";
+          Environment = "PATH=/run/wrappers/bin:/etc/profiles/per-user/pangolin/bin:/run/current-system/sw/bin";
+          ExecStart = "${pkgs.writeShellScript "traefik-logrotate" ''
+            set -eu
+            cd /var/lib/pangolin/config/traefik/logs
+            mv access.log access.log.1
+            podman kill --signal USR1 traefik
+            gzip -f access.log.1
+          ''}";
+        };
+      };
+
+      systemd.user.timers.traefik-logrotate = {
+        Unit.Description = "Rotate traefik access log every quarter";
+        Timer = {
+          OnCalendar = "quarterly";
+          Persistent = true;
+        };
+        Install.WantedBy = [ "timers.target" ];
+      };
+
+      systemd.user.services.pangolin-backup-prune = {
+        Unit.Description = "Keep the last 5 pangolin database backups";
+        Service = {
+          Type = "oneshot";
+          Environment = "PATH=/run/current-system/sw/bin";
+          ExecStart = "${pkgs.writeShellScript "pangolin-backup-prune" ''
+            set -eu
+            cd /var/lib/pangolin/config/db/backups
+            ls -1t -- db_*.sqlite | tail -n +6 | xargs -r rm --
+          ''}";
+        };
+      };
+
+      systemd.user.timers.pangolin-backup-prune = {
+        Unit.Description = "Daily prune of pangolin database backups";
+        Timer = {
+          OnCalendar = "daily";
           Persistent = true;
         };
         Install.WantedBy = [ "timers.target" ];
