@@ -242,6 +242,8 @@
             PARSERS = "crowdsecurity/whitelists";
             ENROLL_INSTANCE_NAME = "pangolin-crowdsec";
             ENROLL_TAGS = "docker";
+            # already enrolled, and a refused re-enroll stops the container from starting
+            ENROLL_KEY = "";
           };
           environmentFile = [ "/run/secrets/pangolin.crowdsec.env" ];
           extraConfig = {
