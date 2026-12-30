@@ -26,6 +26,11 @@
       "automerge": true
     },
     {
+      "matchPackageNames": ["docker.io/fosrl/pangolin"],
+      "minimumReleaseAge": "48 hours",
+      "internalChecksFilter": "strict"
+    },
+    {
       "description": "one branch so the whole lock builds together",
       "matchManagers": ["nix"],
       "groupName": "flake inputs",
