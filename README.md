@@ -95,10 +95,6 @@ sudo nixos-rebuild boot --flake .#srv-n1
 
 The same form applies to any other entry in the flake. Server hosts can be built this way for testing, but routine changes reach them through the deployment pipeline above.
 
-## Installation
-
-For installation instructions, see https://codeberg.org/sensei/nixos/wiki/Installation-instructions
-
 ## Sponsor NixOS
 
 Consider sponsoring NixOS to support the people who make this possible: https://github.com/sponsors/NixOS
