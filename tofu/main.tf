@@ -4,6 +4,6 @@ terraform {
 
 locals {
   flake    = "/home/gumbo/nixos"
-  machines = "/home/gumbo/nixos/machines"
+  hosts = "/home/gumbo/nixos/hosts"
   ssh_key  = file("/home/gumbo/.ssh/temp")
 }

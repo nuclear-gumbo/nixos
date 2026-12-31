@@ -97,39 +97,39 @@
 
       nixosConfigurations = {
         srv-n1 = mkServer {
-          deviceModule = ./machines/server/srv-n1/default.nix;
+          deviceModule = ./hosts/server/srv-n1/default.nix;
         };
 
         srv-n2 = mkServer {
-          deviceModule = ./machines/server/srv-n2/default.nix;
+          deviceModule = ./hosts/server/srv-n2/default.nix;
         };
 
         srv-n3 = mkServer {
-          deviceModule = ./machines/server/srv-n3/default.nix;
+          deviceModule = ./hosts/server/srv-n3/default.nix;
         };
 
         pangolin = mkServer {
-          deviceModule = ./machines/server/pangolin/default.nix;
+          deviceModule = ./hosts/server/pangolin/default.nix;
         };
 
         jellyfin = mkServer {
-          deviceModule = ./machines/lxc/jellyfin/default.nix;
+          deviceModule = ./hosts/lxc/jellyfin/default.nix;
         };
 
         runner = mkServer {
-          deviceModule = ./machines/lxc/runner/default.nix;
+          deviceModule = ./hosts/lxc/runner/default.nix;
         };
 
         second-brain = mkServer {
-          deviceModule = ./machines/lxc/second-brain/default.nix;
+          deviceModule = ./hosts/lxc/second-brain/default.nix;
         };
 
         mongoose = mkServer {
-          deviceModule = ./machines/lxc/mongoose/default.nix;
+          deviceModule = ./hosts/lxc/mongoose/default.nix;
         };
 
         filebrowser = mkServer {
-          deviceModule = ./machines/lxc/filebrowser/default.nix;
+          deviceModule = ./hosts/lxc/filebrowser/default.nix;
         };
       };
     };

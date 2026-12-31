@@ -24,7 +24,7 @@ This configuration is specific to one environment. Hostnames, usernames, disk la
 - `/.forgejo`: CI workflows. Host builds, deploy gating, and Renovate.
 - `/config`: application configuration files, deployed to `~/.config` through Home Manager.
 - `/home`: Home Manager configurations. `server.nix` is the baseline, plus per-shell files.
-- `/machines`: per-host configuration, grouped into `lxc` and `server`. Each host directory holds its `default.nix` and any host-specific services, plus `hardware-configuration.nix` and a disko layout where the host is not an LXC. Server hosts define their OCI containers under `containers/`. Older retired hosts are preserved on the `legacy` branch. Desktop and laptop configurations are no longer supported; they remain in git history.
+- `/hosts`: per-host configuration, grouped into `lxc` and `server`. Each host directory holds its `default.nix` and any host-specific services, plus `hardware-configuration.nix` and a disko layout where the host is not an LXC. Server hosts define their OCI containers under `containers/`. Older retired hosts are preserved on the `legacy` branch. Desktop and laptop configurations are no longer supported; they remain in git history.
 - `/modules`: shared NixOS modules, exposed as options, mostly under the `server.*` namespace.
 - `/secrets`: sops-encrypted secrets. `/.sops.yaml` at the repo root defines which host keys can decrypt each secret.
 - `/tofu`: OpenTofu + nixos-anywhere provisioning. `vm.tf` and `lxc.tf` are templates, copied to a throwaway per-host file for the install and deleted afterwards.

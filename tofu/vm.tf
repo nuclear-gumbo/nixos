@@ -2,7 +2,7 @@
 # NixOS installer, partitioned by disko.
 #
 # 1. cp vm.tf <host>.tf
-# 2. uncomment, replace HOST and the ipv4, pick the machines/ subdirectory
+# 2. uncomment, replace HOST and the ipv4, pick the hosts/ subdirectory
 # 3. tofu init && tofu apply
 # 4. rm <host>.tf before staging anything
 #
@@ -16,7 +16,7 @@
 #   source                     = "github.com/nix-community/nixos-anywhere//terraform/all-in-one"
 #   nixos_system_attr          = "${local.flake}#nixosConfigurations.HOST.config.system.build.toplevel"
 #   nixos_partitioner_attr     = "${local.flake}#nixosConfigurations.HOST.config.system.build.diskoScript"
-#   nixos_generate_config_path = "${local.machines}/server/HOST/hardware-configuration.nix"
+#   nixos_generate_config_path = "${local.hosts}/server/HOST/hardware-configuration.nix"
 #   target_host                = local.HOST_ipv4
 #   instance_id                = local.HOST_ipv4
 #   debug_logging              = true
