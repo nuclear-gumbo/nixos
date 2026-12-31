@@ -2,7 +2,6 @@ keys:
   - &yubi-master1 age1yubikey1qd84d0gr6gw0kdjztwkgk8h2k5f5477c2eng5j3d9c5qavmeylwx29fcsa5
   - &yubi-master2 age1yubikey1qvkcdmncywzgx4vvhmel4zv8cx3zzgmyx2rzvn9w6u8d95k3qatzqcrm7kj
   - &yubi-master3 age1yubikey1qdpmtxksz55pzfaju625atdyhtksvsclmxhuqqux6s352wq43ge0cg0cw26
-  - &console age12e0zcqpclf8gh0wu39alq3ux9u0rpu5tc4qtlqvpldkd79ew0p2smnklp0
   - &srv-n1 age1rq9r6xg57v9v07usktvug8rqv4cvp57qq5gr0yfw23ugxu88rprq75jr9m
   - &srv-n2 age1dtahzr3uqenkj4gt6p8ranheglmh9nhl9tasyjj8ezm9xzqpx9dqtvaups
   - &srv-n3 age18apjd378vwlnts64wznwh9lknndacxakjdwl0ldstplzkpwspf7qw77w3p
@@ -15,9 +14,6 @@ keys:
 creation_rules:
   # sops matches top to bottom, secrets always start with "host."
   # so regex should be pretty stable
-  - path_regex: secrets/console\.
-    key_groups:
-      - age: [*yubi-master1, *yubi-master2, *yubi-master3, *console]
   - path_regex: secrets/srv-n1\.
     key_groups:
       - age: [*yubi-master1, *yubi-master2, *yubi-master3, *srv-n1]
@@ -50,7 +46,6 @@ creation_rules:
             *yubi-master1,
             *yubi-master2,
             *yubi-master3,
-            *console,
             *srv-n1,
             *srv-n2,
             *srv-n3,
