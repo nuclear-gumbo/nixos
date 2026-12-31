@@ -16,7 +16,6 @@ This configuration is specific to one environment. Hostnames, usernames, disk la
 - [Why Quadlets](#why-quadlets)
 - [Deployment pipeline](#deployment-pipeline)
 - [Build commands](#build-commands)
-- [Installation](#installation)
 - [Sponsor NixOS](#sponsor-nixos)
 - [GitHub mirror](#github-mirror)
 
