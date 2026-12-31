@@ -48,7 +48,7 @@ Current outputs:
 | `mongoose`     | LXC         | qBittorrent behind WireGuard, ZFS dataset passed through from the host |
 | `filebrowser`  | LXC         | FileBrowser Quantum over the nas datasets and scratch disks            |
 
-A five-node k3s cluster is also defined but currently commented out. Anything commented out is not being actively developed or maintained.
+Anything commented out is not being actively developed or maintained.
 
 ## Modules
 
