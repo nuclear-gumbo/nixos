@@ -1,6 +1,6 @@
 # NixOS configurations
 
-Flake-based NixOS configurations for a fleet of servers, LXC containers, and workstations, with CI-gated, signature-verified GitOps deployment. Servers track the stable channel (26.11); workstations track unstable. Hosts build as `.#hostname`, except `srv-n3`, whose hostname is still `git`.
+Flake-based NixOS configurations for a self-hosted fleet of servers and LXC containers, with CI-gated, signature-verified GitOps deployment. All hosts track the stable channel (26.11). Hosts build as `.#hostname`, except `srv-n3`, whose hostname is still `git`.
 
 My primary private server is **srv-n1**. Its configuration and the security layers behind it are documented at https://codeberg.org/sensei/nixos/wiki/srv-n1
 
@@ -23,17 +23,16 @@ This configuration is specific to one environment. Hostnames, usernames, disk la
 ## Repo structure
 
 - `/.forgejo`: CI workflows. Host builds, deploy gating, and Renovate.
-- `/config`: application configuration files (ghostty, niri, waybar, etc.), deployed to `~/.config` through Home Manager.
-- `/home`: Home Manager configurations. `common.nix` is the workstation baseline, `server.nix` the server baseline, plus per-environment and per-shell files.
-- `/machines`: per-host configuration, grouped into `desktop`, `laptop`, `lxc`, and `server`. Each host directory holds its `default.nix` and any host-specific services, plus `hardware-configuration.nix` and a disko layout where the host is not an LXC. Server hosts define their OCI containers under `containers/`. Older retired hosts are preserved on the `legacy` branch.
-- `/modules`: shared NixOS modules, exposed as options, mostly under the `workstation.*` and `server.*` namespaces.
-- `/pkgs`: package derivations not available in nixpkgs.
+- `/config`: application configuration files, deployed to `~/.config` through Home Manager.
+- `/home`: Home Manager configurations. `server.nix` is the baseline, plus per-shell files.
+- `/machines`: per-host configuration, grouped into `lxc` and `server`. Each host directory holds its `default.nix` and any host-specific services, plus `hardware-configuration.nix` and a disko layout where the host is not an LXC. Server hosts define their OCI containers under `containers/`. Older retired hosts are preserved on the `legacy` branch. Desktop and laptop configurations are no longer supported; they remain in git history.
+- `/modules`: shared NixOS modules, exposed as options, mostly under the `server.*` namespace.
 - `/secrets`: sops-encrypted secrets. `/.sops.yaml` at the repo root defines which host keys can decrypt each secret.
 - `/tofu`: OpenTofu + nixos-anywhere provisioning. `vm.tf` and `lxc.tf` are templates, copied to a throwaway per-host file for the install and deleted afterwards.
 
 ## Hosts
 
-`flake.nix` defines two host builders. `mkWorkstation` builds against nixpkgs-unstable with the latest kernel; `mkServer` builds against nixpkgs-stable with an LTS kernel and imports the server modules (baseline, SSH, continuous deployment, binary cache, DNS, scheduled reboots), which each host enables as needed. Both wire in Home Manager, disko, and sops-nix.
+`flake.nix` defines one host builder, `mkServer`. It builds against nixpkgs-stable with an LTS kernel, imports the server modules (baseline, SSH, continuous deployment, binary cache, DNS, scheduled reboots), which each host enables as needed, and wires in Home Manager, disko, and sops-nix.
 
 Current outputs:
 
@@ -49,11 +48,11 @@ Current outputs:
 | `mongoose`     | LXC         | qBittorrent behind WireGuard, ZFS dataset passed through from the host |
 | `filebrowser`  | LXC         | FileBrowser Quantum over the nas datasets and scratch disks            |
 
-`erebos` and `console` (desktops) and `prometheus` (laptop) are defined but currently commented out, as is a five-node k3s cluster. Anything commented out is not being actively developed or maintained.
+A five-node k3s cluster is also defined but currently commented out. Anything commented out is not being actively developed or maintained.
 
 ## Modules
 
-Modules are enable-gated options rather than unconditional imports. Workstation functionality lives under `workstation.*` (`baseline`, `packages`, desktop environments, `virtualization`, etc.); server functionality lives under `server.*` (`baseline`, `cd`, `cache`, `dns`, `kernelReboot`, etc.). A few shared ones, such as `ssh` and `ntfy`, sit at the top level. A host enables what it needs:
+Modules are enable-gated options rather than unconditional imports. Server functionality lives under `server.*` (`baseline`, `cd`, `cache`, `dns`, `kernelReboot`, etc.). A few shared ones, such as `ssh` and `ntfy`, sit at the top level. A host enables what it needs:
 
 ```nix
 server.baseline.enable = true;
@@ -63,10 +62,9 @@ ssh.enable = true;
 
 Notes:
 
-- Garbage collection removes generations older than 7 days on workstations and 5 days on servers. Store optimization runs weekly on both.
+- Garbage collection removes generations older than 5 days. Store optimization runs weekly.
 - Most hosts create the user with an `initialHashedPassword`, and SSH is key-only. Set a real password on first boot.
 - All builds default to zsh. A bash Home Manager file exists; swap the shell import in `flake.nix`.
-- Desktop environments use their stock display managers (GDM, SDDM, LightDM). Window managers use `tuigreet` with autologin.
 
 ## Why Quadlets
 
