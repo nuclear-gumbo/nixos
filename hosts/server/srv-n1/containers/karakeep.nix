@@ -41,7 +41,7 @@
       };
 
       containers.karakeep-chrome = {
-        image = "ghcr.io/karakeep-app/karakeep-chrome:latest@sha256:5c6a96e0e37081912d11e5b1d3ba5be0b12be3e4d869604b54f0a1b24b75d91d";
+        image = "ghcr.io/karakeep-app/karakeep-chrome:latest@sha256:20d96a23cb1e4f72d3120528e8c9eec827e49fc9466d2b00ca75aa0030c86c71";
         autoStart = true;
         network = "karakeep.network";
         networkAlias = [ "chrome" ];
